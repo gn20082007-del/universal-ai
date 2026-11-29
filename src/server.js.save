@@ -1,0 +1,74 @@
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.json({
+    name: "Universal AI",
+    description: "Intelligent AI Agent Platform",
+    version: "1.0.0",
+    status: "online",
+  });
+});
+
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "healthy",
+    server: "Universal AI Backend",
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.get("/api/agents", (req, res) => {
+  res.json([
+    {
+      id: "brain",
+      name: "AI Brain",
+      status: "online",
+      description: "Plans and coordinates AI tasks",
+    },
+    {
+      id: "browser",
+      name: "Browser Agent",
+      status: "development",
+      description: "Interacts with permitted websites",
+    },
+    {
+      id: "developer",
+      name: "Developer Agent",
+      status: "development",
+      description: "Creates and tests software",
+    },
+    {
+      id: "education",
+      name: "Education Agent",
+      status: "development",
+      description: "Helps students and teachers",
+    },
+    {
+      id: "innovation",
+      name: "Innovation Engine",
+      status: "development",
+      description: "Develops and tests new features",
+    },
+  ]);
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`
+=======================================
+        UNIVERSAL AI BACKEND
+=======================================
+Server: http://localhost:${PORT}
+Status: ONLINE
+=======================================
+`);
+});
